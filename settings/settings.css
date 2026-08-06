@@ -1,0 +1,519 @@
+:root {
+
+    color-scheme: light dark;
+
+    --bg: #f4f6fb;
+
+    --surface: #ffffff;
+
+    --surface-hover: #f8f9fc;
+
+    --border: #e2e8f0;
+
+    --text: #1f2937;
+
+    --muted: #6b7280;
+
+    --primary: #2563eb;
+
+    --primary-hover: #1d4ed8;
+
+    --success-bg: #dcfce7;
+
+    --success-text: #15803d;
+
+    --shadow:
+        0 16px 40px rgba(15,23,42,.08);
+
+    --shadow-hover:
+        0 24px 52px rgba(15,23,42,.12);
+
+    --radius: 18px;
+
+    --transition: 220ms ease;
+
+    font-family:
+        "Inter",
+        "Segoe UI",
+        sans-serif;
+
+}
+
+*,
+*::before,
+*::after {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    min-width: 700px;
+
+    min-height: 100vh;
+
+    padding: 36px;
+
+    line-height: 1.5;
+
+}
+
+.settings-page {
+
+    width: 100%;
+
+    max-width: 840px;
+
+    margin: 0 auto;
+
+    animation: fadeIn .28s ease;
+
+}
+
+.page-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+    gap: 24px;
+
+}
+
+.page-header h1 {
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.page-header p {
+
+    color: var(--muted);
+
+    font-size: .95rem;
+
+}
+
+.save-status {
+
+    background: var(--success-bg);
+
+    color: var(--success-text);
+
+    padding: 9px 18px;
+
+    border-radius: 999px;
+
+    font-size: .82rem;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        opacity var(--transition),
+        transform var(--transition);
+
+}
+
+.settings-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.settings-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+.setting-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 36px;
+
+    padding: 26px 30px;
+
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background var(--transition);
+
+}
+
+.setting-row:hover {
+
+    background: var(--surface-hover);
+
+}
+
+.setting-row:last-child {
+
+    border-bottom: none;
+
+}
+
+.setting-info {
+
+    flex: 1;
+
+}
+
+.setting-info label {
+
+    display: block;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+
+}
+
+.setting-info span {
+
+    color: var(--muted);
+
+    font-size: .9rem;
+
+    line-height: 1.6;
+
+}
+
+.setting-control {
+
+    width: 260px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 10px;
+
+}
+
+.setting-control input[type="range"] {
+
+    width: 100%;
+
+    cursor: pointer;
+
+    accent-color: var(--primary);
+
+}
+
+.setting-control output {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+.setting-control output {
+
+    min-width: 72px;
+
+    text-align: right;
+
+}
+
+.setting-control select {
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface-hover);
+
+    color: var(--text);
+
+    font-size: .9rem;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.setting-control select:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+.toggle-row {
+
+    align-items: center;
+
+}
+
+.switch {
+
+    position: relative;
+
+    width: 54px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+}
+
+.switch input {
+
+    display: none;
+
+}
+
+.slider {
+
+    position: absolute;
+
+    inset: 0;
+
+    cursor: pointer;
+
+    border-radius: 999px;
+
+    background: #cbd5e1;
+
+    transition: var(--transition);
+
+}
+
+.slider::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+
+    height: 24px;
+
+    left: 3px;
+
+    top: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    transition: var(--transition);
+
+}
+
+.switch input:checked + .slider {
+
+    background: var(--primary);
+
+}
+
+.switch input:checked + .slider::before {
+
+    transform: translateX(24px);
+
+}
+
+.switch input:focus-visible + .slider {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+.page-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 30px;
+
+}
+
+.reset-button {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 12px 22px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.reset-button:hover {
+
+    background: var(--primary-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 24px rgba(37,99,235,.28);
+
+}
+
+.reset-button:active {
+
+    transform: scale(.98);
+
+}
+
+.reset-button:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+
+        --bg: #0f172a;
+
+        --surface: #1e293b;
+
+        --surface-hover: #273449;
+
+        --border: #334155;
+
+        --text: #f8fafc;
+
+        --muted: #94a3b8;
+
+        --shadow:
+            0 18px 44px rgba(0,0,0,.38);
+
+        --shadow-hover:
+            0 24px 54px rgba(0,0,0,.48);
+
+    }
+
+    .slider::before {
+
+        background: #f8fafc;
+
+    }
+
+}

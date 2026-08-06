@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Eye Reminder",
+  "description": "A modern eye protection reminder extension with scheduled breaks.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "windows"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Eye Reminder",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/16.png",
+      "32": "assets/icons/32.png",
+      "48": "assets/icons/48.png",
+      "128": "assets/icons/128.png"
+    }
+},
+
+	"options_ui": {
+  "page": "settings/settings.html",
+  "open_in_tab": true
+},
+
+  "icons": {
+    "16": "assets/icons/16.png",
+    "32": "assets/icons/32.png",
+    "48": "assets/icons/48.png",
+    "128": "assets/icons/128.png"
+  }
+}

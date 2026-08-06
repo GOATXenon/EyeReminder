@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Eye Reminder Settings</title>
+
+    <link
+        rel="stylesheet"
+        href="settings.css"
+    >
+
+</head>
+
+<body>
+
+    <main
+    class="settings-page"
+    aria-labelledby="settingsTitle">
+
+        <header class="page-header">
+
+            <div>
+
+                <h1 id="settingsTitle">
+    Settings
+</h1>
+
+                <p>
+                    Changes are saved automatically.
+                </p>
+
+            </div>
+
+            <span
+    id="saveStatus"
+    class="save-status"
+    aria-live="polite"
+>
+                Saved
+            </span>
+
+        </header>
+
+        <section class="settings-card">
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <label for="reminderInterval">
+                        Reminder Interval
+                    </label>
+
+                    <span>
+                        Time between reminders.
+                    </span>
+
+                </div>
+
+                <div class="setting-control">
+
+                    <input
+                        id="reminderInterval"
+                        type="range"
+                        min="2"
+                        max="120"
+                        step="1"
+                    >
+
+                    <output id="reminderIntervalValue">
+                        20 min
+                    </output>
+
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <label for="breakDuration">
+                        Break Duration
+                    </label>
+
+                    <span>
+                        Length of each eye break.
+                    </span>
+
+                </div>
+
+                <div class="setting-control">
+
+                    <input
+                        id="breakDuration"
+                        type="range"
+                        min="10"
+                        max="60"
+                        step="5"
+                    >
+
+                    <output id="breakDurationValue">
+                        20 sec
+                    </output>
+
+                </div>
+
+            </div>
+
+            <div class="setting-row toggle-row">
+
+                <div class="setting-info">
+
+                    <label for="enableSounds">
+                        Enable Sounds
+                    </label>
+
+                    <span>
+                        Play a sound when the break timer ends.
+                    </span>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        id="enableSounds"
+                        type="checkbox"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row toggle-row">
+
+                <div class="setting-info">
+
+                    <label for="autoCloseReminder">
+                        Auto Close Reminder
+                    </label>
+
+                    <span>
+                        Automatically close the reminder window when the break timer finishes.
+                    </span>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        id="autoCloseReminder"
+                        type="checkbox"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row toggle-row">
+
+                <div class="setting-info">
+
+                    <label for="autoStart">
+                        Auto Start
+                    </label>
+
+                    <span>
+                        Start reminders automatically when the browser launches.
+                    </span>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        id="autoStart"
+                        type="checkbox"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row toggle-row">
+
+                <div class="setting-info">
+
+                    <label for="pauseFullscreen">
+                        Pause During Fullscreen
+                    </label>
+
+                    <span>
+                        Delay reminders while fullscreen applications are active.
+                    </span>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        id="pauseFullscreen"
+                        type="checkbox"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <label for="theme">
+                        Theme
+                    </label>
+
+                    <span>
+                        Select the appearance of the extension.
+                    </span>
+
+                </div>
+
+                <div class="setting-control">
+
+                    <select id="theme">
+
+                        <option value="system">
+                            System
+                        </option>
+
+                        <option value="light">
+                            Light
+                        </option>
+
+                        <option value="dark">
+                            Dark
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+
+            <button
+                id="resetDefaultsButton"
+                type="button"
+                class="reset-button"
+            >
+                Reset to Defaults
+            </button>
+
+        </footer>
+
+    </main>
+
+    <script
+        type="module"
+        src="settings.js"
+    ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Eye Reminder</title>
+
+    <link
+        rel="stylesheet"
+        href="popup.css">
+
+</head>
+
+<body>
+
+    <main
+        class="popup"
+        aria-labelledby="popupTitle">
+
+        <section class="card">
+
+            <header class="header">
+
+                <div
+                    class="logo"
+                    aria-hidden="true">
+
+                    <div class="logo__dot"></div>
+
+                </div>
+
+                <div class="title-group">
+
+                    <h1
+                        id="popupTitle"
+                        class="title">
+
+                        Eye Reminder
+
+                    </h1>
+
+                    <p class="subtitle">
+
+                        Protect your eyes while you work.
+
+                    </p>
+
+                </div>
+
+            </header>
+
+            <section
+                class="countdown-card"
+                aria-labelledby="countdownHeading">
+
+                <div class="countdown-content">
+
+                    <div
+                        id="countdownHeading"
+                        class="section-label">
+
+                        Next Reminder
+
+                    </div>
+
+                    <div
+                        id="countdownValue"
+                        class="countdown-value"
+                        aria-live="polite">
+
+                        --
+
+                    </div>
+
+                    <div
+                        id="countdownStatus"
+                        class="countdown-status">
+
+                        Loading...
+
+                    </div>
+
+                </div>
+
+                <div class="reminders-toggle">
+
+                    <div
+                        id="remindersHeading"
+                        class="section-label">
+
+                        Reminders
+
+                    </div>
+
+                    <label class="toggle-control">
+
+                        <input
+                            id="remindersEnabled"
+                            type="checkbox"
+                            aria-labelledby="remindersHeading"
+                            checked>
+
+                        <span
+                            class="toggle-control__track"
+                            aria-hidden="true"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+            <section
+                class="statistics-card"
+                aria-labelledby="statisticsHeading">
+
+                <div
+                    id="statisticsHeading"
+                    class="section-label">
+
+                    Today's Statistics
+
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="statistic">
+
+                        <div
+                            id="remindersToday"
+                            class="statistic-value">
+
+                            0
+
+                        </div>
+
+                        <div class="statistic-label">
+
+                            Reminders
+
+                        </div>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <div
+                            id="completedBreaks"
+                            class="statistic-value">
+
+                            0
+
+                        </div>
+
+                        <div class="statistic-label">
+
+                            Completed
+
+                        </div>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <div
+                            id="skippedBreaks"
+                            class="statistic-value">
+
+                            0
+
+                        </div>
+
+                        <div class="statistic-label">
+
+                            Skipped
+
+                        </div>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <div
+                            id="snoozedBreaks"
+                            class="statistic-value">
+
+                            0
+
+                        </div>
+
+                        <div class="statistic-label">
+
+                            Snoozed
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="quick-actions">
+
+                <button
+                    id="takeBreakButton"
+                    class="button button--primary">
+
+                    Take Break Now
+
+                </button>
+
+                <button
+                    id="skipReminderButton"
+                    class="button button--secondary">
+
+                    Skip Current Reminder
+
+                </button>
+
+            </section>
+
+            <footer class="footer">
+
+                <button
+                    id="settingsButton"
+                    class="settings-button">
+
+                    Settings
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script
+        type="module"
+        src="popup.js"></script>
+
+</body>
+
+</html>

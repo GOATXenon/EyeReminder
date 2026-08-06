@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Eye Reminder</title>
+
+    <link
+        rel="stylesheet"
+        href="reminder.css"
+    >
+
+</head>
+
+<body>
+
+    <main
+    class="reminder-container"
+    aria-labelledby="reminderTitle">
+
+        <div class="icon-container">
+
+            <div
+    class="eye-icon"
+    aria-hidden="true">
+                👁
+            </div>
+
+        </div>
+
+        <h1
+    id="reminderTitle"
+    class="title">
+            Time for an Eye Break
+        </h1>
+
+        <p class="subtitle">
+            Look at something about 20 feet away and relax your eyes.
+        </p>
+
+        <div class="countdown-container">
+
+            <div
+    id="countdown"
+    class="countdown"
+    aria-live="polite"
+    aria-atomic="true">
+                20
+            </div>
+
+            <div class="countdown-label">
+                seconds remaining
+            </div>
+
+        </div>
+
+        <div
+            id="completeActions"
+            class="actions">
+
+            <button
+    id="completeButton"
+    type="button"
+    class="primary-button">
+                Complete Break
+            </button>
+
+        </div>
+
+        <div class="secondary-actions">
+
+            <button
+    id="snooze5Button"
+    type="button"
+    class="primary-button">
+                Snooze 5 Minutes
+            </button>
+
+            <button
+    id="snooze10Button"
+    type="button"
+    class="primary-button">
+                Snooze 10 Minutes
+            </button>
+
+            <button
+    id="skipButton"
+    type="button"
+    class="primary-button">
+                Skip Current Reminder
+            </button>
+
+        </div>
+
+    </main>
+
+    <audio
+        id="completeSound"
+        preload="auto"
+        src="../assets/sounds/complete.mp3"
+    ></audio>
+
+    <script
+        type="module"
+        src="reminder.js"
+    ></script>
+
+</body>
+
+</html>

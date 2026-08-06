@@ -1,0 +1,348 @@
+:root {
+
+    --background: #0f172a;
+
+    --surface: rgba(30, 41, 59, 0.75);
+
+    --surface-border: rgba(255,255,255,.08);
+
+    --primary: #60a5fa;
+
+    --primary-hover: #3b82f6;
+
+    --secondary: rgba(255,255,255,.08);
+
+    --secondary-hover: rgba(255,255,255,.14);
+
+    --text-primary: #f8fafc;
+
+    --text-secondary: #cbd5e1;
+
+    --shadow:
+        0 24px 64px rgba(0,0,0,.45);
+
+    --shadow-hover:
+        0 32px 72px rgba(0,0,0,.55);
+
+    --radius-large: 24px;
+
+    --radius-medium: 14px;
+
+    --transition: 220ms ease;
+
+}
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html,
+body {
+
+    margin: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    font-family: "Inter", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #24324d,
+            var(--background) 70%
+        );
+
+    color: var(--text-primary);
+
+}
+
+body {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 28px;
+
+}
+
+.reminder-container {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 34px;
+
+    border-radius: var(--radius-large);
+
+    background: var(--surface);
+
+    border: 1px solid var(--surface-border);
+
+    backdrop-filter: blur(22px);
+
+    box-shadow: var(--shadow);
+
+    animation: fadeIn .28s ease;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.reminder-container:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+.icon-container {
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+.eye-icon {
+
+    width: 72px;
+
+    height: 72px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            #8b5cf6
+        );
+
+    font-size: 2rem;
+
+}
+
+.title {
+
+    margin: 0;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+}
+
+.subtitle {
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    line-height: 1.6;
+
+}
+
+.countdown-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.countdown {
+
+    font-size: 4rem;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+}
+
+.countdown-label {
+
+    color: var(--text-secondary);
+
+    font-size: .95rem;
+
+}
+
+.actions,
+.secondary-actions {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.primary-button,
+.secondary-button,
+.text-button {
+
+    width: 100%;
+
+    min-height: 50px;
+
+    border: none;
+
+    border-radius: var(--radius-medium);
+
+    cursor: pointer;
+
+    font: inherit;
+
+    font-weight: 600;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.primary-button {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            #8b5cf6
+        );
+
+}
+
+.primary-button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(96,165,250,.35);
+
+}
+
+.secondary-button {
+
+    color: white;
+
+    background: var(--secondary);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+}
+
+.secondary-button:hover {
+
+    background: var(--secondary-hover);
+
+    transform: translateY(-2px);
+
+}
+
+.text-button {
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+}
+
+.text-button:hover {
+
+    color: var(--text-primary);
+
+}
+
+.primary-button:active,
+.secondary-button:active,
+.text-button:active {
+
+    transform: scale(.98);
+
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.text-button:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
