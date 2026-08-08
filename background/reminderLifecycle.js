@@ -93,7 +93,7 @@ export async function openReminderWindow() {
     if (existingId !== null && existingId !== undefined) {
         try {
             await chrome.windows.update(existingId, { focused: true });
-            reminderWindowId = existingId;
+            await setActiveWindow(existingId);
             setReminderWindowFocusState(true);
             logReminderLifecycle("focused", { windowId: existingId });
             return existingId;
@@ -122,9 +122,31 @@ export async function openReminderWindow() {
     }
 }
 
-export async function closeReminderWindow(options = {}) {
+async function resolveReminderWindowId() {
     const { runtime = {} } = await chrome.storage.local.get(STORAGE_KEYS.RUNTIME);
     const windowId = reminderWindowId ?? runtime.activeReminderWindowId;
+    if (windowId !== null && windowId !== undefined) {
+        return windowId;
+    }
+
+    try {
+        const windows = await chrome.windows.getAll({ populate: true });
+        const reminderWindow = windows.find((window) => {
+            return window.type === WINDOW.REMINDER.TYPE &&
+                window.tabs?.some((tab) =>
+                    typeof tab.url === "string" &&
+                    tab.url.endsWith("/reminder/reminder.html")
+                );
+        });
+        return reminderWindow?.id ?? null;
+    } catch (error) {
+        console.warn("[Reminder] unable to resolve reminder window id", error);
+        return null;
+    }
+}
+
+export async function closeReminderWindow(options = {}) {
+    const windowId = await resolveReminderWindowId();
     if (windowId === null || windowId === undefined) return;
 
     closingReminderWindowId = windowId;
