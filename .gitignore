@@ -23,3 +23,6 @@ node_modules/
 # Environment files
 .env
 .env.local
+
+# Local AI analysis artifacts
+docs/architecture-report.md
