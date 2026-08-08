@@ -6,6 +6,15 @@ The format is based on the principles of **Keep a Changelog**, and this project 
 
 ---
 
+## [1.1.1] - 2026-08-09
+
+### Fixed
+
+- Fixed reminder windows failing to close after a reminder was delayed by fullscreen mode.
+- Fixed automatic and manual break completion for fullscreen-delayed reminders.
+
+---
+
 ## [1.1.0]
 
 ### Fixed

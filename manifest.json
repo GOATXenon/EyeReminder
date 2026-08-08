@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Eye Reminder",
   "description": "A modern eye protection reminder extension with scheduled breaks.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minimum_chrome_version": "114",
   "permissions": [
     "alarms",
