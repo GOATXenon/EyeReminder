@@ -6,6 +6,14 @@ The format is based on the principles of **Keep a Changelog**, and this project 
 
 ---
 
+## [1.1.2] - 2026-08-09
+
+### Fixed
+
+- Fixed automatic completion not recording a "Completed" statistic when reminders auto-closed (service-worker cold start race).
+
+---
+
 ## [1.1.1] - 2026-08-09
 
 ### Fixed

@@ -1,6 +1,7 @@
 import { WINDOW, TIMER, STORAGE_KEYS } from "../shared/uiConstants.js";
 import { scheduleNextReminder } from "./alarmManager.js";
 import { REMINDER_RESULT } from "../shared/messages.js";
+import { recordCompleted, recordSkipped, recordSnoozed } from "./statisticsManager.js";
 
 let reminderWindowId = null;
 let recordReminderHandler = null;
@@ -171,9 +172,22 @@ export async function completeReminder(statisticType) {
     reminderCompletionInFlight = true;
     reminderCompletionPromise = (async () => {
         try {
-            if (statisticType === REMINDER_RESULT.COMPLETED) await recordCompletedHandler?.();
-            if (statisticType === REMINDER_RESULT.SKIPPED) await recordSkippedHandler?.();
-            if (statisticType === REMINDER_RESULT.SNOOZED) await recordSnoozedHandler?.();
+            try {
+                if (statisticType === REMINDER_RESULT.COMPLETED) {
+                    const fn = recordCompletedHandler ?? recordCompleted;
+                    await fn?.();
+                }
+                if (statisticType === REMINDER_RESULT.SKIPPED) {
+                    const fn = recordSkippedHandler ?? recordSkipped;
+                    await fn?.();
+                }
+                if (statisticType === REMINDER_RESULT.SNOOZED) {
+                    const fn = recordSnoozedHandler ?? recordSnoozed;
+                    await fn?.();
+                }
+            } catch (error) {
+                console.error("[Reminder] recording statistic failed", { error, statisticType });
+            }
 
             await closeReminderWindow({ skipWindowClosedScheduling: true });
             const { settings } = await chrome.storage.local.get(STORAGE_KEYS.SETTINGS);
