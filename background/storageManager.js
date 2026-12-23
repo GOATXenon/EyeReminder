@@ -91,9 +91,7 @@ function createDefaultStorage() {
 
 function getTodayKey() {
 
-    return new Date()
-        .toISOString()
-        .split("T")[0];
+    return new Date().toLocaleDateString("en-CA");
 
 }
 

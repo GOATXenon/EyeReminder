@@ -2,6 +2,12 @@ import {
     STORAGE_KEYS
 } from "../shared/uiConstants.js";
 
+function getTodayKey() {
+
+    return new Date().toLocaleDateString("en-CA");
+
+}
+
 /*
 |--------------------------------------------------------------------------
 | Initialization
@@ -113,10 +119,7 @@ async function resetStatisticsIfNeeded(
 
     }
 
-    const today =
-        new Date()
-            .toISOString()
-            .split("T")[0];
+    const today = getTodayKey();
 
     if (
         statistics.currentDay ===

@@ -87,6 +87,28 @@ export async function initializeFullscreenManager({
 
     );
 
+    chrome.windows.onRemoved.addListener(
+
+        async (windowId) => {
+
+            if (fullscreenWindowId !== null && fullscreenWindowId === windowId) {
+
+                fullscreenWindowId = null;
+
+                if (pendingReminderAfterFullscreen) {
+
+                    pendingReminderAfterFullscreen = false;
+
+                    await openReminderHandler();
+
+                }
+
+            }
+
+        }
+
+    );
+
     listenersRegistered = true;
 
 }
