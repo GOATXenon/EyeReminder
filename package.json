@@ -1,0 +1,14 @@
+{
+  "name": "eye-reminder",
+  "version": "1.1.2",
+  "description": "Chrome extension to remind you to take breaks and rest your eyes.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.0",
+    "happy-dom": "^14.12.0"
+  }
+}

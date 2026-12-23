@@ -743,9 +743,12 @@ async function initializeBackground() {
     if (runtime.pendingReminderAfterFullscreen && !isFullscreenActive()) {
         console.log("[Reminder] restoring delayed fullscreen reminder");
         await openReminderIfEnabled();
+        // Re-read runtime: opening the reminder window updates
+        // activeReminderWindowId in storage via setActiveWindow.
+        const { runtime: updatedRuntime = {} } = await chrome.storage.local.get(STORAGE_KEYS.RUNTIME);
         await chrome.storage.local.set({
             [STORAGE_KEYS.RUNTIME]: {
-                ...runtime,
+                ...updatedRuntime,
                 pendingReminderAfterFullscreen: false
             }
         });
